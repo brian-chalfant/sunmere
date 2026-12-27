@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sunmere: a single-player fantasy RPG in your browser</title>
+<meta name="description" content="Sunmere is a free single-player fantasy RPG that runs in a desktop browser. Nine classes, six races, six zones to level 60, dungeons and a raid.">
+<meta property="og:title" content="Sunmere">
+<meta property="og:description" content="A free single-player fantasy RPG that runs in your browser.">
+<meta property="og:image" content="img/title.webp">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23351552'/><path d='M16 3l3 10 10 3-10 3-3 10-3-10L3 16l10-3z' fill='%23e6b352'/></svg>">
+<style>
+:root{--ink:#f3e9d2;--dim:#cdbfa3;--gold:#e6b352;--line:#8a6a34;--bg:#140d1c;--panel:#20152c;--plum:#472369}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+a{color:var(--gold)}
+h1,h2,h3{font-weight:normal;line-height:1.2;margin:0}
+.hero{position:relative;min-height:92vh;display:grid;place-items:end center;padding:0 1.2rem 4.5rem;background:#1a1024 url(img/title.webp) center 30%/cover no-repeat}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#140d1c33 0,#140d1c00 35%,#140d1ccc 78%,#140d1c 100%)}
+.hero>div{position:relative;text-align:center;max-width:44rem}
+h1{font-size:clamp(3.4rem,10vw,6.5rem);letter-spacing:.06em;color:#ffe7b0;text-shadow:0 2px 0 #3a2208,0 0 1.2rem #000c}
+.tag{font-size:1.25rem;color:var(--ink);margin:.4rem 0 1.8rem;text-shadow:0 1px 4px #000}
+.btn{display:inline-block;padding:.8rem 2.2rem;font:inherit;font-size:1.3rem;color:#ffeec4;text-decoration:none;background:linear-gradient(#6a3c8e,#472369 48%,#36184f 52%,#2a1140);border:1px solid;border-color:#e0b562 #a87a35 #7d5723 #a87a35;border-radius:.35rem;box-shadow:0 0 0 1px #150d08,0 .4rem 1.2rem #000a;text-shadow:0 1px 1px #000a}
+.btn:hover,.btn:focus-visible{filter:brightness(1.18)}
+.btn.quiet{font-size:1.05rem;padding:.6rem 1.4rem;background:#20152ccc;margin-left:.6rem}
+.note{font-size:.95rem;color:var(--dim);margin-top:1rem;text-shadow:0 1px 3px #000}
+main{max-width:62rem;margin:0 auto;padding:1rem 1.2rem 4rem}
+section{margin-top:4rem}
+h2{font-size:2rem;color:#ffe7b0;padding-bottom:.5rem;border-bottom:1px solid var(--line);margin-bottom:1.2rem}
+h3{font-size:1.2rem;color:var(--gold);margin-bottom:.3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem}
+.card{background:var(--panel);border:1px solid #3a2a4c;border-radius:.4rem;padding:1rem 1.1rem}
+.card p{margin:0;color:var(--dim)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.8rem;margin-top:1.2rem}
+.shots img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:.4rem;border:1px solid var(--line);display:block}
+ol{padding-left:1.3rem}li{margin:.5rem 0}
+pre{background:#0d0813;border:1px solid #3a2a4c;border-radius:.4rem;padding:.9rem 1rem;overflow-x:auto;font:.92rem/1.5 Consolas,"SF Mono",Menlo,monospace;color:#e9dcff;margin:.6rem 0 1rem}
+code{font:.92em Consolas,"SF Mono",Menlo,monospace;background:#0d0813;border:1px solid #3a2a4c;border-radius:.25rem;padding:.05rem .3rem;color:#e9dcff}
+pre code{background:none;border:0;padding:0}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.45rem .6rem;border-bottom:1px solid #3a2a4c;vertical-align:top}th{color:var(--gold);font-weight:normal}
+kbd{font:.85em Consolas,monospace;background:#2a1c3a;border:1px solid var(--line);border-radius:.25rem;padding:.05rem .4rem;color:#ffeec4}
+footer{border-top:1px solid #3a2a4c;padding:1.6rem 1.2rem 3rem;text-align:center;color:var(--dim);font-size:.95rem}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <h1>Sunmere</h1>
+    <p class="tag">A single-player fantasy RPG that runs in your browser. Free, no account, nothing to install.</p>
+    <a class="btn" href="play/">Play now</a><a class="btn quiet" href="#host">Host it yourself</a>
+    <p class="note">Best in Chrome, Edge or Firefox on a desktop or laptop with a mouse and keyboard. The first load fetches about 200 MB.</p>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>What it is</h2>
+    <div class="grid">
+      <div class="card"><h3>A whole world, alone</h3><p>Six zones that take you from level 1 to 60, with towns, quests, mounts, letter-moth flights and two capital cities.</p></div>
+      <div class="card"><h3>Nine classes, six races</h3><p>Mage, Warrior, Hunter, Rogue, Priest, Shaman, Paladin, Warlock and Druid, across two factions, each with talents and class quests.</p></div>
+      <div class="card"><h3>Dungeons and a raid</h3><p>Five dungeons you can enter alone or with a party of companions, heroic versions at 60, and a ten-person raid.</p></div>
+      <div class="card"><h3>Things to make and collect</h3><p>Armourcraft and gathering, item sets, an arena, a stable of mounts, deeds, and a dressing room to try gear on.</p></div>
+    </div>
+    <div class="shots">
+      <img src="img/sunmere.webp" alt="Painting of the Sunmere meadows" loading="lazy">
+      <img src="img/stillwinter.webp" alt="Painting of Stillwinter" loading="lazy">
+      <img src="img/owing.webp" alt="Painting of the Owing" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <h2>How to play</h2>
+    <table>
+      <tr><th>Move</th><td><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, hold the right mouse button to turn, <kbd>Space</kbd> to jump</td></tr>
+      <tr><th>Fight</th><td><kbd>Tab</kbd> or click to pick a target, then the number keys for abilities</td></tr>
+      <tr><th>Talk, loot, use</th><td><kbd>F</kbd> beside a person, a body or a shrine</td></tr>
+      <tr><th>Spellbook</th><td><kbd>P</kbd>; drag abilities onto the bar</td></tr>
+      <tr><th>Menu and keys</th><td><kbd>Esc</kbd>; every key can be changed in Settings</td></tr>
+    </table>
+    <p>Your characters are saved in your browser on your own device. Clearing the site's data removes them, so use <em>Export save</em> in the menu if you want a copy.</p>
+  </section>
+
+  <section id="host">
+    <h2>Host it yourself</h2>
+    <p>Sunmere is a static site with nothing to store on the server. The ready-made image is on Docker Hub as <code>chalfeezy/sunmere</code> and includes a Caddy web server.</p>
+
+    <h3>On your own computer</h3>
+    <ol>
+      <li>Install <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a> (Windows, Mac) or Docker Engine (Linux).</li>
+      <li>Run:
+<pre><code>docker run -d --name sunmere -p 8080:80 chalfeezy/sunmere:latest</code></pre></li>
+      <li>Open <a href="http://localhost:8080">http://localhost:8080</a>.</li>
+    </ol>
+    <p>To stop it: <code>docker stop sunmere</code>. To start it again: <code>docker start sunmere</code>. To update: <code>docker pull chalfeezy/sunmere:latest</code>, then remove the old container with <code>docker rm -f sunmere</code> and run the command above again.</p>
+
+    <h3>On a server with your own domain</h3>
+    <p>Point the domain at the server, open ports 80 and 443, and give the image the name. Caddy fetches and renews the HTTPS certificate by itself.</p>
+<pre><code>docker run -d --name sunmere --restart unless-stopped \
+  -p 80:80 -p 443:443 \
+  -e SITE_ADDRESS=play.example.com \
+  -v sunmere_caddy:/data \
+  chalfeezy/sunmere:latest</code></pre>
+    <p>Or as a Compose file:</p>
+<pre><code>services:
+  sunmere:
+    image: chalfeezy/sunmere:latest
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: play.example.com
+    volumes: ["sunmere_caddy:/data"]
+volumes:
+  sunmere_caddy:</code></pre>
+    <p>Saves belong to the address the game is played at, so a character made at one address does not appear at another. Move one with <em>Export save</em>.</p>
+  </section>
+</main>
+
+<footer>
+  Sunmere is an original game. Models, textures and sounds by other artists are credited in the game under Menu, Credits.
+</footer>
+</body>
+</html>
